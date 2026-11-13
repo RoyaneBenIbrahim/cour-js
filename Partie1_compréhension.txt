@@ -1,0 +1,37 @@
+1. Rôle de l'attribut defer dans <head> (2 pts)
+Pourquoi : Par défaut, lorsque le navigateur rencontre une balise <script> dans le <head>, il bloque l'analyse du HTML pour télécharger et exécuter le script immédiatement (ce qui ralentit l'affichage et empêche le script d'accéder aux éléments HTML pas encore chargés).
+
+Effet de defer : Il permet de télécharger le script en parallèle (sans bloquer l'affichage de la page) et de différer son exécution jusqu'à ce que tout le document HTML soit complètement analysé et prêt (juste avant l'événement DOMContentLoaded).
+
+2. Choix entre const et let (2 pts)
+const (par défaut) : À choisir chaque fois qu'une variable n'a pas vocation à être réassignée (sa référence reste constante). Cela sécurise le code contre les modifications accidentelles.
+
+Exemple : const TAUX_TVA = 0.20;
+
+let : À choisir uniquement lorsque la valeur de la variable doit changer au cours de l'exécution du programme (compteur de boucle, score, total cumulé).
+
+Exemple : let score = 0; score += 10;
+
+3. Évaluation des expressions JavaScript (2 pts)
+"10" + 5 
+→
+→ "105" (chaîne de caractères : l'opérateur + privilégie la concaténation dès qu'un des deux opérandes est un texte).
+
+"10" - 5 
+→
+→ 5 (nombre : l'opérateur - ne fait que des soustractions mathématiques, JavaScript convertit donc implicitement "10" en nombre).
+
+"abc" * 2 
+→
+→ NaN (Not a Number : impossible de convertir "abc" en valeur numérique valide).
+
+typeof NaN 
+→
+→ "number" (particularité historique de JavaScript : NaN appartient techniquement au type numérique).
+
+4. Différence entre == et === (2 pts)
+== (Égalité faible / souple) : Compare uniquement les valeurs après avoir effectué une conversion automatique de type (coercition). Par exemple, 5 == "5" renvoie true, ce qui peut provoquer des bugs inattendus.
+
+=== (Égalité stricte) : Compare à la fois la valeur ET le type sans aucune conversion. Par exemple, 5 === "5" renvoie false (un nombre n'est pas une chaîne).
+
+Laquelle utiliser : Il faut toujours privilégier === par défaut pour éviter les effets de bord liés aux conversions implicites.

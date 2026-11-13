@@ -1,0 +1,53 @@
+(a) Conversion implicite et opérateurs (* vs +)
+JavaScript
+let x = "4"; let y = 2;
+console.log(x * y, x + y);
+Affichage dans la console : 8 "42" (ou 8 42 visuellement dans la console)
+
+Explication :
+
+x * y : L'opérateur de multiplication * ne fonctionne qu'avec des nombres. JavaScript convertit donc implicitement la chaîne "4" en nombre 4, ce qui donne 
+4 × 2 = 8
+4×2=8 (type number).
+
+x + y : Comme x est une chaîne de caractères ("4"), l'opérateur + effectue une concaténation et transforme y en texte, ce qui donne "42" (type string).
+
+(b) Opérateurs logiques, comparaison stricte et modulo
+JavaScript
+console.log(5 > 3 && "5" === 5, !(2 === 2) || 10 % 3 === 1);
+Affichage dans la console : false true
+
+Explication :
+
+1ère expression (5 > 3 && "5" === 5) :
+
+5 > 3 vaut true.
+
+"5" === 5 vaut false (comparaison stricte : une chaîne n'est pas égale à un nombre).
+
+Avec l'opérateur ET (&&), les deux conditions doivent être vraies : true && false 
+→
+→ false.
+
+2ème expression (!(2 === 2) || 10 % 3 === 1) :
+
+!(2 === 2) : 2 === 2 est true, inversé par ! cela donne false.
+
+10 % 3 === 1 : Le reste de la division euclidienne de 10
+10 par 3
+3 est 1
+1 (10 = 3 × 3 + 1
+10=3×3+1), donc 1 === 1 vaut true.
+
+Avec l'opérateur OU (||), il suffit qu'une des deux conditions soit vraie : false || true 
+→
+→ true.
+
+(c) Réassignation d'une constante
+JavaScript
+const a = 1;
+a = 2;
+console.log(a);
+Affichage dans la console : Erreur d'exécution (TypeError: Assignment to constant variable.) — le console.log(a) n'est jamais atteint.
+
+Explication : La variable a a été déclarée avec le mot-clé const. Il est interdit de lui réassigner une nouvelle valeur (a = 2). JavaScript interrompt immédiatement l'exécution du script à la ligne 2.
