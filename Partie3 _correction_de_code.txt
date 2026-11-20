@@ -1,0 +1,23 @@
+1. Affichage obtenu avec le code initial
+Si l'utilisateur saisit 500, le code affiche :
+
+Plaintext
+Total500100
+Pourquoi ?
+
+prompt() renvoie toujours une chaîne de caractères (string), ici "500".
+
+Avec une chaîne de caractères, l'opérateur + effectue une concaténation (collage de texte) et non une addition mathématique : "500" + 100 produit "500100".
+
+Enfin, "Total" + "500100" affiche "Total500100" (sans espace entre Total et le nombre).
+
+2. Code corrigé pour obtenir Total 600
+JavaScript
+const prix = Number(prompt("Prix :"));
+const total = prix + 100;
+console.log("Total " + total);
+Ce qui a été corrigé :
+
+Conversion en nombre (Number(...)) : transforme "500" en le nombre 500, permettant ainsi de calculer 500 + 100 = 600.
+
+Espace après "Total" : ajout d'un espace dans "Total " afin d'obtenir exactement Total 600.

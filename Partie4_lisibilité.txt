@@ -1,0 +1,27 @@
+1. Critères attendus pour la Partie 4 (2 pts)
+Noms de variables clairs : nommer les variables selon leur rôle métier plutôt que des noms vagues (x, a, var1) ou ambigus. Utiliser le camelCase de façon cohérente en JavaScript (prixUnitaire, montantTotal, fraisLivraison).
+
+Constantes bien choisies : utiliser const pour les valeurs qui ne changent pas durant l'exécution (ex. un montant fixe, un taux ou une majoration comme FRAIS_FIXES = 100 ou MAJORATION = 100) et let uniquement si la valeur est amenée à être réassignée.
+
+2. Exemple d'amélioration sur l'extrait de la Partie 3
+Version peu lisible :
+
+JavaScript
+const p = Number(prompt("Prix :"));
+const t = p + 100;
+console.log("Total " + t);
+Version lisible (noms explicites + constante nommée) :
+
+JavaScript
+const MAJORATION_FIXE = 100;
+
+const prixSaisi = Number(prompt("Prix :"));
+const montantTotal = prixSaisi + MAJORATION_FIXE;
+
+console.log(`Total ${montantTotal}`);
+3. Lien avec les compétences évaluées
+C1 : analyser le besoin et structurer une solution claire avec des identifiants compréhensibles.
+
+C2 (début) : appliquer les bonnes pratiques de base d'écriture et de structuration du code (choix des constantes, clarté, cohérence).
+
+C6 : vérifier et maintenir la qualité du code afin qu'il soit facile à lire, corriger et faire évoluer.
