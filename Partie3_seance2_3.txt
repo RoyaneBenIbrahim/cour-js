@@ -1,0 +1,26 @@
+(e) Accès à une propriété sur le résultat de find (2 pts)
+Ce qu'il se passe : find ne trouve aucun élément dont nom === "Gomme" et renvoie undefined. Lire p.prix lève une erreur TypeError: Cannot read properties of undefined (reading 'prix').
+
+Correction : vérifier que p existe avant d'accéder à prix (avec une condition ou l'opérateur de chaînage optionnel ?. et une valeur par défaut) :
+
+JavaScript
+const produits = [{ nom: "Stylo", prix: 500 }];
+const p = produits.find((x) => x.nom === "Gomme");
+
+console.log(p?.prix ?? "Produit introuvable");
+(f) Validité JSON (2 pts)
+Réponse : Non, ce n'est pas du JSON valide pour trois raisons :
+
+Les clés (nom, prix) ne sont pas entourées de guillemets doubles "...".
+
+La chaîne "Stylo" utilise des guillemets simples '...' au lieu de guillemets doubles.
+
+Il y a une virgule traînante après 500 (500, }), interdite en JSON strict.
+
+JSON corrigé :
+
+JSON
+{
+  "nom": "Stylo",
+  "prix": 500
+}

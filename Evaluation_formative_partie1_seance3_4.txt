@@ -1,0 +1,52 @@
+1. Quelle différence entre forEach et map ? (2 pts)
+forEach exécute une fonction sur chaque élément d'un tableau pour produire des effets de bord (ex. afficher dans la console, modifier une variable externe, mettre à jour le DOM). Il renvoie toujours undefined et ne crée pas de nouveau tableau.
+
+map transforme chaque élément du tableau d'origine et renvoie un nouveau tableau de même longueur contenant les résultats de la fonction appliquée à chaque élément (sans muter le tableau initial).
+
+JavaScript
+const nombres = [1, 2, 3];
+
+// forEach : effet de bord, retourne undefined
+nombres.forEach((n) => console.log(n * 2)); // affiche 2, 4, 6 (retourne undefined)
+
+// map : transformation, retourne un nouveau tableau
+const doubles = nombres.map((n) => n * 2); // [2, 4, 6]
+Critère	forEach	map
+Valeur de retour	undefined	Nouveau tableau transformé
+Usage principal	Effets de bord (log, sauvegarde, DOM)	Transformer des données en un autre tableau
+Chaînage (map().filter())	Impossible directement	Possible (renvoie un tableau)
+
+
+2. Dans quel cas utiliser find plutôt que filter ? (2 pts)
+On utilise find lorsqu'on cherche un seul élément précis (le premier qui satisfait la condition). Il renvoie cet élément directement (ou undefined s'il n'est pas trouvé) et s'arrête dès qu'il le trouve, ce qui est plus direct et performant sur de grands tableaux.
+
+On utilise filter lorsqu'on veut récupérer tous les éléments correspondants sous forme d'un nouveau tableau (même s'il n'y a qu'un seul résultat ou aucun, auquel cas il renvoie []).
+
+JavaScript
+const utilisateurs = [
+  { id: 1, nom: "Aina", actif: true },
+  { id: 2, nom: "Koto", actif: false },
+  { id: 3, nom: "Soa", actif: true },
+];
+
+// find : retourne le premier élément trouvé (un objet ou undefined)
+const premierActif = utilisateurs.find((u) => u.actif); // { id: 1, nom: "Aina", actif: true }
+
+// filter : retourne un tableau de tous les éléments correspondants
+const tousActifs = utilisateurs.filter((u) => u.actif); // [{ id: 1, ... }, { id: 3, ... }]
+
+
+3. Pourquoi peut-on faire push sur un tableau déclaré avec const ? (2 pts)
+En JavaScript, const empêche de réassigner la variable (changer la référence vers un autre tableau ou une autre valeur), pas de modifier le contenu interne de l'objet/tableau auquel elle fait référence.
+
+La variable const tab = [1, 2] stocke une référence pointant vers un tableau en mémoire.
+
+La méthode tab.push(3) mute le tableau existant en mémoire sans changer la référence stockée dans tab.
+
+En revanche, faire tab = [1, 2, 3] ou tab = "autre chose" provoque une erreur TypeError: Assignment to constant variable.
+
+JavaScript
+const tab = [1, 2];
+
+tab.push(3); // Valide : le contenu du tableau change -> [1, 2, 3]
+tab = [4, 5]; // Erreur : impossible de réassigner une constante

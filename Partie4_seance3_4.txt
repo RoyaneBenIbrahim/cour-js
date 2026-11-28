@@ -1,0 +1,22 @@
+Noms explicites : utiliser des noms de variables, de constantes et de fonctions clairs et significatifs (éviter x, tmp, data seul ou fn1), en cohérence avec leur rôle métier.
+
+Fonctions qui retournent : privilégier des fonctions pures ou prévisibles qui retournent une valeur (return) plutôt que de modifier l'extérieur sans avertir, afin de faciliter les tests et la réutilisation.
+
+Pas de modification involontaire des données : éviter de muter directement un tableau ou un objet passé en argument (préférer map, filter, la déstructuration ... ou la copie défensive).
+
+Exemple : code à améliorer vs code propre
+JavaScript
+// À éviter : noms vagues, effet de bord, mutation directe
+function maj(list, r) {
+  for (let i = 0; i < list.length; i++) {
+    list[i].prix = list[i].prix * (1 + r);
+  }
+}
+
+// Recommandé : noms explicites, retour de valeur, données d'origine intactes
+function calculerPrixTTC(produits, tauxTVA) {
+  return produits.map((produit) => ({
+    ...produit,
+    prixTTC: produit.prix * (1 + tauxTVA),
+  }));
+}

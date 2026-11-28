@@ -1,0 +1,35 @@
+ Partie 2 : lecture de code (8 pts, 2 pts chacun) :
+
+(a) t et t.length (2 pts)
+Sortie console : [2, 3, 4] 3
+
+const t = [1, 2, 3] crée le tableau initial.
+
+t.push(4) ajoute 4 à la fin : le tableau devient [1, 2, 3, 4].
+
+t.shift() supprime et renvoie le premier élément (1) : le tableau devient [2, 3, 4].
+
+t.length vaut donc 3.
+
+(b) a.length (2 pts)
+Sortie console : 4
+
+const b = a ne crée pas une copie du tableau : a et b partagent la même référence vers le même tableau en mémoire.
+
+b.push(4) modifie ce tableau partagé, qui devient [1, 2, 3, 4].
+
+a.length reflète donc la modification et vaut 4.
+
+(c) Chaînage filter puis map (2 pts)
+Sortie console : [16, 24]
+
+.filter((n) => n > 6) garde uniquement les éléments strictement supérieurs à 6 dans [5, 8, 12], ce qui donne [8, 12].
+
+.map((n) => n * 2) multiplie chaque élément restant par 2, ce qui produit le nouveau tableau [16, 24].
+
+(d) JSON.stringify avec une propriété undefined (2 pts)
+Sortie console : '{"a":1,"b":"x"}'
+
+Dans un objet littéral sérialisé avec JSON.stringify, les propriétés dont la valeur est undefined (ainsi que les fonctions et les symboles) sont ignorées / omises de la chaîne JSON produite.
+
+Seules a et b apparaissent dans la chaîne JSON résultante.
