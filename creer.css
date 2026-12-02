@@ -1,0 +1,23 @@
+body {
+  font-family: sans-serif;
+  margin: 24px;
+}
+
+#liste {
+  list-style: none;
+  padding: 0;
+  max-width: 320px;
+}
+
+.produit {
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+}
+
+.rupture {
+  color: #b91c1c;
+  background-color: #fef2f2;
+}

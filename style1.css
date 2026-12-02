@@ -1,0 +1,29 @@
+body {
+  font-family: sans-serif;
+  margin: 24px;
+}
+
+#compteur {
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+#liste-produits {
+  list-style: none;
+  padding: 0;
+  max-width: 420px;
+}
+
+.produit {
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+}
+
+.rupture {
+  color: #dc2626;
+  text-decoration: line-through;
+  background-color: #fef2f2;
+}
