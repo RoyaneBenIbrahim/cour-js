@@ -1,0 +1,38 @@
+1. Noms explicites
+Choisis des noms clairs qui décrivent le rôle de la variable ou de la fonction (note1, note2, moyenneGenerale, calculerMoyenne) plutôt que des lettres isolées ou abrégées (a, b, m, x, s), sauf pour un simple compteur de boucle (i).
+
+Utilise une convention uniforme, comme le camelCase en JavaScript (calculerMention, estAdmis).
+
+2. Accolades systématiques
+Place toujours des accolades { ... } autour des blocs if, else if, else, for, while et des fonctions, même lorsqu'il n'y a qu'une seule instruction.
+
+Cela évite les erreurs d'inattention lors de l'ajout d'une ligne supplémentaire et rend la structure du bloc visible d'un coup d'œil.
+
+3. Indentation régulière
+Indente chaque niveau imbriqué avec le même retrait (généralement 2 ou 4 espaces), sans mélanger tabulations et espaces.
+
+Garde une aération propre (espaces autour des opérateurs =, +, >=, et lignes vides pour séparer les blocs logiques).
+
+Exemple : avant / après
+Code peu soigné :
+
+JavaScript
+function moy(a,b){
+return (a+b)/2}
+const m=moy(10,14)
+if(m>=12)console.log("Assez bien")
+else console.log("Passable")
+Code propre (noms explicites, accolades systématiques, indentation) :
+
+JavaScript
+function calculerMoyenne(premiereNote, deuxiemeNote) {
+  return (premiereNote + deuxiemeNote) / 2;
+}
+
+const moyenneObtenue = calculerMoyenne(10, 14);
+
+if (moyenneObtenue >= 12) {
+  console.log("Assez bien");
+} else {
+  console.log("Passable");
+}

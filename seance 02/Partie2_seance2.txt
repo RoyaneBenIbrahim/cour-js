@@ -1,0 +1,35 @@
+(a) Boucle for et continue (2 pts)
+s démarre à 0. i prend les valeurs de 0 à 4.
+
+Quand i est pair (i % 2 === 0), continue passe immédiatement à l'itération suivante sans ajouter i à s.
+
+Seules les valeurs impaires de i sont ajoutées : i = 1 (s devient 1) puis i = 3 (s devient 1 + 3 = 4).
+
+Sortie affichée : 4
+
+(b) Chaînage de méthodes sur une chaîne de caractères (2 pts)
+"  Bonjour ".trim() supprime les espaces aux extrémités et donne "Bonjour".
+
+.toUpperCase() convertit en majuscules : "BONJOUR".
+
+.length compte le nombre de caractères de "BONJOUR" (7 lettres).
+
+Sortie affichée : 7
+
+(c) switch et absence de break (2 pts)
+L'expression vaut 2, donc l'exécution entre dans case 2 et affiche "b".
+
+Comme il n'y a pas de break dans case 2, l'exécution continue vers le bloc suivant (case 3) et affiche "c".
+
+L'instruction break dans case 3 arrête alors le switch avant default.
+
+Sortie affichée : b puis c (sur deux lignes)
+
+(d) Portée de variable (scope) et masquage (2 pts)
+La constante globale x vaut 10.
+
+Dans la fonction f(), une nouvelle constante locale x = 20 masque la variable globale à l'intérieur de f() et retourne 20, sans modifier le x global.
+
+console.log(f(), x) affiche d'abord le retour de f() (20), puis la variable globale x (10).
+
+Sortie affichée : 20 10

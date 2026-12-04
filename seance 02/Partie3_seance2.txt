@@ -1,0 +1,31 @@
+1. Quel affichage obtient-on ?
+Le programme affiche deux lignes :
+
+Plaintext
+12
+Passable
+2. Pourquoi est-il faux ?
+moyenne(10, 14) calcule (10 + 14) / 2 (12) et l'affiche directement dans la console, sans utiliser return.
+
+Comme la fonction ne retourne aucune valeur, m reçoit undefined.
+
+Lors de l'évaluation de m >= 12, JavaScript convertit undefined en NaN (Number(undefined) vaut NaN).
+
+Toute comparaison avec NaN (comme NaN >= 12) est fausse (false), ce qui sélectionne la branche "Passable" alors que la moyenne vaut 12 (>= 12, donc "Assez bien").
+
+3. Code corrigé
+Utiliser return pour renvoyer la moyenne calculée, puis stocker ce résultat dans m pour l'afficher et tester la condition :
+
+JavaScript
+function moyenne(a, b) {
+  return (a + b) / 2;
+}
+
+const m = moyenne(10, 14);
+console.log(m);
+console.log(m >= 12 ? "Assez bien" : "Passable");
+Affichage obtenu avec la correction :
+
+Plaintext
+12
+Assez bien

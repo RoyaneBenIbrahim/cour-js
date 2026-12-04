@@ -1,0 +1,32 @@
+1. Différence entre afficher et retourner une valeur (2 pts)
+Afficher (par exemple avec console.log() en JavaScript ou printf() en C) envoie simplement une information vers la sortie standard (console, écran) pour qu'un humain la voie. La valeur n'est pas réutilisable par le programme en tant que résultat d'une fonction.
+
+Retourner (return) renvoie une valeur à l'appelant (l'endroit où la fonction a été appelée) et met fin à l'exécution de la fonction. Cette valeur peut ensuite être stockée dans une variable, passée à une autre fonction ou utilisée dans un calcul.
+
+2. Importance de l'ordre des conditions dans un if / else if (2 pts)
+Dans une structure if / else if, les conditions sont évaluées de haut en bas et le programme exécute uniquement le premier bloc dont la condition est vraie (les suivants sont ignorés). Si une condition large ou peu restrictive est placée avant une condition plus précise, elle peut intercepter des cas qui auraient dû aller ailleurs.
+
+Exemple (attribution d'une mention selon une note sur 20) :
+
+JavaScript
+let note = 17;
+
+// Mauvais ordre : >= 10 est vrai en premier
+if (note >= 10) {
+  console.log("Passable");
+} else if (note >= 16) {
+  console.log("Très bien");
+}
+Avec note = 17, le programme affiche "Passable" au lieu de "Très bien". Il faut placer la condition la plus exigeante en premier (note >= 16, puis note >= 14, etc.).
+
+3. Qu'est-ce qu'une boucle infinie et une cause possible ? (2 pts)
+Une boucle infinie est une boucle dont la condition d'arrêt ne devient jamais fausse (ou qui ne rencontre jamais d'instruction de sortie comme break), ce qui fait tourner le programme en continu et peut le bloquer ou le faire planter.
+
+Cause possible : Oublier de mettre à jour la variable de contrôle à l'intérieur de la boucle (par exemple, oublier i++ dans une boucle while).
+
+JavaScript
+let i = 0;
+while (i < 5) {
+  console.log(i);
+  // Oubli de i++ : i reste toujours égal à 0, la boucle ne s'arrête jamais
+} 
