@@ -34,3 +34,6 @@ tfoot td {
   color: #dc2626;
   background-color: #fef2f2;
 }
+.cache {
+  display: none;
+}

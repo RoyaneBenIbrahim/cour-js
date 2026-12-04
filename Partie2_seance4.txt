@@ -1,0 +1,27 @@
+(a) Affichage avec textContent (2 pts)
+Ce qu'on voit dans la page : le texte littéral <b>Salut</b> (sans mise en gras).
+
+Explication : comme on utilise .textContent, la chaîne "<b>Salut</b>" est traitée comme du simple texte et non comme une balise HTML <b>. Le mot Bonjour est remplacé par <b>Salut</b> tel quel.
+
+(b) Manipulation de classList (2 pts)
+Ce que console.log affiche : false.
+
+Explication :
+
+el.classList.add("x") ajoute la classe "x" à #a.
+
+el.classList.toggle("x") inverse l'état de "x" : comme "x" est déjà présente, elle est retirée.
+
+el.classList.contains("x") vérifie si "x" est présente et retourne donc false.
+
+(c) Élément créé en mémoire (createElement) (2 pts)
+Réponse : Non, le mot « Test » n'apparaît pas dans la page.
+
+Explication : document.createElement("li") crée l'élément uniquement en mémoire (dans le DOM virtuel / côté JS). Tant qu'on ne l'insère pas dans le document avec une méthode comme .append(...), .prepend(...), .before(...) ou .replaceChildren(...), il n'est pas rattaché à l'arbre visible de la page.
+
+(d) querySelectorAll et .map(...) (2 pts)
+Ce qui se passe : cela provoque une erreur (TypeError: items.map is not a function).
+
+Explication : document.querySelectorAll("li") retourne une NodeList, qui n'a pas directement la méthode .map() des tableaux (Array).
+
+Correction possible : convertir d'abord items en vrai tableau avec [...items].map(...) ou Array.from(items).map(...) (ou utiliser forEach sur items).

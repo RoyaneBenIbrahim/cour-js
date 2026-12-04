@@ -1,0 +1,14 @@
+1. Différence entre querySelector et querySelectorAll (2 pts)
+querySelector(selecteur) retourne uniquement le premier élément du DOM qui correspond au sélecteur CSS indiqué. Si aucun élément ne correspond, il retourne null.
+
+querySelectorAll(selecteur) retourne tous les éléments correspondants sous forme d'une collection (NodeList). Si rien ne correspond, il retourne une NodeList vide (de longueur 0, pas null).
+
+2. Pourquoi préférer textContent à innerHTML pour un texte utilisateur (2 pts)
+textContent insère la valeur comme du texte brut : le navigateur ne l'interprète jamais comme du HTML, ce qui protège contre les failles XSS (Cross-Site Scripting).
+
+innerHTML analyse la chaîne comme du code HTML : si un utilisateur saisit des balises ou un attribut piégé (comme <img src="x" onerror="...">), le code malveillant peut s'exécuter dans la page.
+
+3. Rôle de defer et importance de l'ordre des <script> (2 pts)
+Rôle de defer : il télécharge le script en parallèle de l'analyse du HTML et attend que le DOM soit entièrement construit avant de l'exécuter (tout en conservant l'ordre des scripts). Cela évite d'avoir null lorsqu'on sélectionne un élément HTML placé plus bas dans la page.
+
+Importance de l'ordre : les scripts classiques partagent le même espace global ; un fichier qui utilise une variable ou une fonction définie dans un autre fichier (par exemple catalogue.js qui utilise produits ou statistiques) doit être placé après le script qui déclare ces éléments, sinon une erreur de référence ou de type (is not defined / is not a function) se produit.

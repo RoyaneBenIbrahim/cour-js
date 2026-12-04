@@ -1,0 +1,33 @@
+1. Ce qui est évalué sur ces 2 points
+Classes CSS plutôt que style en ligne : on utilise classList.add(...) / classList.toggle(...) et des règles dans style.css (par exemple .rupture ou .cache), plutôt que d'écrire element.style.color = ... ou style="..." dans le HTML/JS. Cela garde la séparation des rôles et facilite la maintenance du design.
+
+Fonctions qui prennent des paramètres : plutôt que de lire directement des variables globales cachées ou figées à l'intérieur d'une fonction, on passe les données utiles en argument (par exemple afficherTableau(liste) ou filtrerAffichage(texte)), ce qui rend la fonction réutilisable sur n'importe quelle liste ou valeur.
+
+Noms explicites : les variables et fonctions portent des noms clairs qui décrivent leur rôle ou leur contenu (liste, valeurTotale, creerCellule, afficherStatistiques), en évitant les noms vagues (x, truc, data1) ou les abréviations ambiguës.
+
+2. Exemple comparatif : code brouillon vs code propre
+À éviter (style en ligne, dépendance implicite, noms flous) :
+
+JavaScript
+function maj() {
+  const d = document.querySelectorAll("tbody tr");
+  for (let i = 0; i < d.length; i++) {
+    if (i === 1) {
+      d[i].style.display = "none";
+    }
+  }
+}
+Code propre (classe CSS, paramètre explicite, noms clairs) :
+
+JavaScript
+function filtrerLignesParNom(lignes, texteRecherche) {
+  const terme = texteRecherche.trim().toLowerCase();
+
+  lignes.forEach((ligne) => {
+    const celluleNom = ligne.querySelector("td");
+    const nomProduit = celluleNom ? celluleNom.textContent.toLowerCase() : "";
+    const correspond = nomProduit.includes(terme);
+
+    ligne.classList.toggle("cache", !correspond);
+  });
+}

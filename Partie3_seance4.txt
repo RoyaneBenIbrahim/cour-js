@@ -1,0 +1,17 @@
+(e) Sélecteur introuvable et erreur sur null (2 pts)
+Ce qui se passe : l'élément recherché avec "#liste" n'existe pas dans le HTML (l'id réel est "liste-produits"), donc querySelector("#liste") retourne null. La ligne suivante provoque alors une erreur : TypeError: Cannot set properties of null (setting 'textContent').
+
+Correction :
+
+JavaScript
+const zone = document.querySelector("#liste-produits");
+if (zone) {
+  zone.textContent = "Chargement";
+}
+(f) Risque d'injection XSS avec innerHTML (2 pts)
+Quel est le risque : comme nom provient d'un champ de saisie utilisateur, innerHTML va interpréter tout code HTML contenu dans la chaîne. Un utilisateur malveillant pourrait saisir une balise ou un gestionnaire d'événement piégé (par exemple <img src="x" onerror="alert('XSS')">) et exécuter du JavaScript arbitraire dans la page (faille XSS).
+
+Correction :
+
+JavaScript
+element.textContent = nom;

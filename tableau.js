@@ -82,5 +82,37 @@ function afficherTableau(liste) {
   compteurEl.textContent = `${liste.length} produit(s) affiché(s)`;
 }
 
-// Lancement
+// 1. Filtre les lignes déjà affichées en ajoutant/retirant la classe "cache"
+function filtrerAffichage(texte) {
+  const lignes = zoneTableauEl.querySelectorAll("tbody tr");
+  const recherche = texte.trim().toLowerCase();
+  let visibles = 0;
+
+  lignes.forEach((ligne) => {
+    const premiereCellule = ligne.querySelector("td");
+    const nomProduit = premiereCellule ? premiereCellule.textContent.toLowerCase() : "";
+    const correspond = nomProduit.includes(recherche);
+
+    // true -> ajoute "cache" (masqué) ; false -> retire "cache" (visible)
+    ligne.classList.toggle("cache", !correspond);
+
+    if (correspond) {
+      visibles += 1;
+    }
+  });
+
+  compteurEl.textContent = `${visibles} produit(s) affiché(s)`;
+}
+
+// 2. Régénère le tableau uniquement avec les produits de la catégorie choisie
+function afficherCategorie(categorie) {
+  const cible = categorie.trim().toLowerCase();
+  const produitsFiltres = produits.filter((produit) => {
+    return produit.categorie.toLowerCase() === cible;
+  });
+
+  afficherTableau(produitsFiltres);
+}
+
+// Lancement initial
 afficherTableau(produits);

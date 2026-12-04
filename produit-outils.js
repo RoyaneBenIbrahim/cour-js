@@ -1,41 +1,51 @@
-/**
- * Calcule le prix TTC à partir d'un prix HT et d'un taux de TVA (en %).
- */
-function calculerPrixTTC(prixHT, tauxTVA) {
-  return prixHT * (1 + tauxTVA / 100);
-}
+// produits-outils.js
 
-/**
- * Applique une remise en pourcentage sur un prix et retourne le nouveau prix.
- */
-function appliquerRemise(prix, pourcentage) {
-  return prix * (1 - pourcentage / 100);
-}
+// Calcule les indicateurs clés à partir d'une liste de produits
+function statistiques(liste) {
+  const nombreProduits = liste.length;
 
-/**
- * Valide les informations d'un produit.
- * Retourne "" si tout est valide, sinon un message d'erreur explicite.
- */
-function validerProduit(nom, prix, quantite) {
-  if (typeof nom !== "string" || nom.trim().length < 2) {
-    return "Erreur : le nom du produit doit contenir au moins 2 caractères.";
+  if (nombreProduits === 0) {
+    return {
+      nombreProduits: 0,
+      valeurStock: 0,
+      prixMoyen: 0,
+      nombreRuptures: 0
+    };
   }
 
-  if (typeof prix !== "number" || Number.isNaN(prix) || prix <= 0) {
-    return "Erreur : le prix doit être un nombre strictement supérieur à 0.";
-  }
+  const valeurStock = liste.reduce((total, produit) => {
+    return total + (produit.prix * produit.stock);
+  }, 0);
 
-  if (!Number.isInteger(quantite) || quantite < 0) {
-    return "Erreur : la quantité doit être un entier supérieur ou égal à 0.";
-  }
+  const sommePrix = liste.reduce((total, produit) => {
+    return total + produit.prix;
+  }, 0);
 
-  return "";
+  const prixMoyen = Math.round(sommePrix / nombreProduits);
+
+  const nombreRuptures = liste.filter((produit) => produit.stock === 0).length;
+
+  return {
+    nombreProduits,
+    valeurStock,
+    prixMoyen,
+    nombreRuptures
+  };
 }
 
-// --- Tests pour vérifier l'affichage ---
-console.log("Test valide :", JSON.stringify(validerProduit("Stylo", 500, 10))); // ""
-console.log("Test nom :", validerProduit(" A ", 500, 10));
-console.log("Test prix :", validerProduit("Stylo", -5, 10));
-console.log("Test quantité :", validerProduit("Stylo", 500, 2.5));
-console.log("Prix TTC :", calculerPrixTTC(2500, 20));
-console.log("Après remise :", appliquerRemise(3000, 10));
+// Fonctions utilitaires réutilisables pour la séance 5 (filtrage / recherche)
+function filtrerParTexte(liste, texte) {
+  const terme = texte.trim().toLowerCase();
+  if (!terme) {
+    return liste;
+  }
+  return liste.filter((produit) => produit.nom.toLowerCase().includes(terme));
+}
+
+function filtrerParCategorie(liste, categorie) {
+  if (!categorie || categorie === "toutes") {
+    return liste;
+  }
+  const cible = categorie.trim().toLowerCase();
+  return liste.filter((produit) => produit.categorie.toLowerCase() === cible);
+}
