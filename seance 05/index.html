@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscription</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <form id="form-inscription" novalidate>
+    <div>
+      <label for="nom">Nom</label>
+      <input type="text" id="nom" name="nom" />
+      <span class="erreur" id="erreur-nom"></span>
+    </div>
+
+    <div>
+      <label for="nom">Prenom</label>
+      <input type="text" id="prenom" name="prenom" />
+      <span class="erreur" id="erreur-prenom"></span>
+    </div>
+
+    <div>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" />
+      <span class="erreur" id="erreur-email"></span>
+    </div>
+
+    <div>
+      <label for="age">Âge</label>
+      <input type="number" id="age" name="age" />
+      <span class="erreur" id="erreur-age"></span>
+    </div>
+
+    <div>
+      <label>
+        <input type="checkbox" id="conditions" name="conditions" />
+        Conditions acceptées
+      </label>
+      <span class="erreur" id="erreur-conditions"></span>
+    </div>
+
+    <button type="submit">Valider</button>
+    <p id="resultat"></p>
+  </form>
+
+  <script src="inscription.js"></script>
+</body>
+</html>

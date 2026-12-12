@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+.conteneur {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 1.75rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.champ-groupe {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.ligne-saisie {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+input[type="text"]:focus-visible,
+button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+button {
+  padding: 0.55rem 0.85rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+.erreur {
+  color: #b91c1c;
+  font-size: 0.875rem;
+  min-height: 1.2rem;
+  margin-top: 0.35rem;
+}
+
+#compteur-taches {
+  font-weight: 600;
+  color: #334155;
+  margin: 1.25rem 0 0.75rem;
+}
+
+#liste-taches {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tache-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+.tache-titre {
+  flex: 1;
+  word-break: break-word;
+}
+
+.tache-titre.terminee {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.actions-tache {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.btn-basculer {
+  background-color: #0f766e;
+}
+
+.btn-basculer:hover {
+  background-color: #115e59;
+}
+
+.btn-modifier {
+  background-color: #d97706;
+}
+
+.btn-modifier:hover {
+  background-color: #b45309;
+}
+
+.btn-supprimer {
+  background-color: #dc2626;
+}
+
+.btn-supprimer:hover {
+  background-color: #b91c1c;
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestionnaire de tâches</title>
+  <!-- Lien mis à jour vers taches.css -->
+  <link rel="stylesheet" href="taches.css" />
+</head>
+<body>
+  <main class="conteneur">
+    <h1>Mes tâches</h1>
+
+    <form id="form-tache" novalidate>
+      <div class="champ-groupe">
+        <label for="titre-tache">Nouvelle tâche</label>
+        <div class="ligne-saisie">
+          <input
+            type="text"
+            id="titre-tache"
+            name="titre-tache"
+            placeholder="Ex. : Réviser les expressions régulières"
+          />
+          <button type="submit">Ajouter</button>
+        </div>
+        <span id="erreur-tache" class="erreur" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <p id="compteur-taches">0 tâche restante sur 0</p>
+
+    <ul id="liste-taches"></ul>
+  </main>
+
+  <script src="taches.js"></script>
+</body>
+</html>

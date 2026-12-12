@@ -1,0 +1,105 @@
+* {
+  box-sizing: border-box;
+}
+
+/*body {
+  font-family: Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  margin: 0;
+  padding: 2rem 1rem;
+}*/
+body {
+  font-family: Arial, sans-serif;
+  
+  /* 1. Ajout de votre photo en arrière-plan */
+  background-image: url('Portrait\ de\ hacker\ anonyme\ au\ portable.png'); /* <-- Remplacez 'ma-photo.jpg' par le nom exact de votre image */
+  background-size: cover;                /* Couvre tout l'écran sans déformer */
+  background-position: center;           /* Centre l'image */
+  background-repeat: no-repeat;          /* Empêche la répétition */
+  background-attachment: fixed;          /* Optionnel : fixe l'image lors du défilement */
+  
+  color: #0f172a;
+  margin: 0;
+  padding: 2rem 1rem;
+  
+  /* 2. Assure que le body prend toute la hauteur de l'écran pour centrer le formulaire */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#form-inscription {
+  max-width: 460px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 1.75rem;
+  border-radius: 60px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+#form-inscription > div {
+  margin-bottom: 1.1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"] {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+input[type="text"]:focus-visible,
+input[type="email"]:focus-visible,
+input[type="number"]:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-color: #2563eb;
+}
+
+input[type="checkbox"] {
+  margin-right: 0.45rem;
+  transform: scale(1.1);
+}
+
+.erreur {
+  color: #b91c1c;
+  font-size: 0.875rem;
+  min-height: 1.15rem;
+  margin-top: 0.3rem;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #424242;
+}
+
+#resultat {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #15803d;
+  min-height: 1.25rem;
+}
