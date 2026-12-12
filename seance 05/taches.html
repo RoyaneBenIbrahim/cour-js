@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gestionnaire de tâches</title>
-  <!-- Lien mis à jour vers taches.css -->
   <link rel="stylesheet" href="taches.css" />
 </head>
 <body>
@@ -27,11 +26,15 @@
       </div>
     </form>
 
-    <p id="compteur-taches">0 tâche restante sur 0</p>
+    <div class="barre-resume">
+      <p id="compteur-taches">0 tâche restante sur 0</p>
+      <button type="button" id="btn-tout-effacer" class="btn-effacer">Tout effacer</button>
+    </div>
 
     <ul id="liste-taches"></ul>
   </main>
 
+  <script src="stockage.js"></script>
   <script src="taches.js"></script>
 </body>
 </html>

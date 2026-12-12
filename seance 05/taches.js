@@ -1,8 +1,18 @@
 // ==========================================
 // DONNÉES (aucun accès au DOM ici)
 // ==========================================
-let taches = [];
-let prochainId = 1;
+const etatInitial = typeof chargerEtat === "function"
+  ? chargerEtat()
+  : { taches: [], prochainId: 1 };
+
+let taches = etatInitial.taches;
+let prochainId = etatInitial.prochainId;
+
+function persister() {
+  if (typeof sauvegarderEtat === "function") {
+    sauvegarderEtat(taches, prochainId);
+  }
+}
 
 function validerTitre(titre) {
   if (typeof titre !== "string") {
@@ -30,6 +40,7 @@ function ajouterTache(titre) {
     terminee: false
   });
   prochainId += 1;
+  persister();
 
   return "";
 }
@@ -38,6 +49,7 @@ function basculerTache(id) {
   const tache = taches.find((item) => item.id === id);
   if (tache) {
     tache.terminee = !tache.terminee;
+    persister();
   }
 }
 
@@ -53,11 +65,19 @@ function modifierTache(id, nouveauTitre) {
   }
 
   tache.titre = nouveauTitre.trim();
+  persister();
   return "";
 }
 
 function supprimerTache(id) {
   taches = taches.filter((item) => item.id !== id);
+  persister();
+}
+
+function toutEffacerTaches() {
+  taches = [];
+  prochainId = 1;
+  persister();
 }
 
 // ==========================================
@@ -68,6 +88,7 @@ const champTitre = document.querySelector("#titre-tache");
 const zoneErreur = document.querySelector("#erreur-tache");
 const listeTaches = document.querySelector("#liste-taches");
 const compteurTaches = document.querySelector("#compteur-taches");
+const btnToutEffacer = document.querySelector("#btn-tout-effacer");
 
 function mettreAJourCompteur() {
   const total = taches.length;
@@ -79,7 +100,6 @@ function mettreAJourCompteur() {
 }
 
 function afficherTaches() {
-  // Vide la liste proprement sans innerHTML
   listeTaches.replaceChildren();
 
   taches.forEach((tache) => {
@@ -109,7 +129,7 @@ function afficherTaches() {
     btnModifier.addEventListener("click", () => {
       const saisie = window.prompt("Nouveau titre de la tâche :", tache.titre);
       if (saisie === null) {
-        return; // Annulation par l'utilisateur
+        return;
       }
 
       const erreur = modifierTache(tache.id, saisie);
@@ -136,6 +156,10 @@ function afficherTaches() {
     listeTaches.appendChild(li);
   });
 
+  if (btnToutEffacer) {
+    btnToutEffacer.disabled = taches.length === 0;
+  }
+
   mettreAJourCompteur();
 }
 
@@ -155,5 +179,20 @@ formulaire.addEventListener("submit", (event) => {
   afficherTaches();
 });
 
-// Affichage initial
+if (btnToutEffacer) {
+  btnToutEffacer.addEventListener("click", () => {
+    if (taches.length === 0) {
+      return;
+    }
+    const confirme = window.confirm("Voulez-vous vraiment effacer toutes les tâches ?");
+    if (!confirme) {
+      return;
+    }
+    toutEffacerTaches();
+    zoneErreur.textContent = "";
+    afficherTaches();
+  });
+}
+
+// Restauration et affichage initial
 afficherTaches();
