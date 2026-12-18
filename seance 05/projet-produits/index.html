@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de Produits (localStorage)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Catalogue de Produits</h1>
+            <p class="compteur" id="compteur">0 produit affiché</p>
+        </header>
+
+        <!-- (a) Formulaire d'ajout -->
+        <section class="card">
+            <h2>Ajouter un produit</h2>
+            <form id="form-ajout" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nom">Nom du produit</label>
+                        <input type="text" id="nom" placeholder="Ex : Clavier mécanique" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prix">Prix (€)</label>
+                        <input type="number" id="prix" step="0.01" min="0" placeholder="Ex : 59.99" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantite">Quantité</label>
+                        <input type="number" id="quantite" step="1" min="0" placeholder="Ex : 10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categorie">Catégorie</label>
+                        <select id="categorie" required>
+                            <option value="">-- Choisir --</option>
+                            <option value="Informatique">Informatique</option>
+                            <option value="Bureautique">Bureautique</option>
+                            <option value="Accessoires">Accessoires</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="erreur-msg" class="erreur" aria-live="polite"></p>
+                <button type="submit" class="btn btn-primary">Ajouter au catalogue</button>
+            </form>
+        </section>
+
+        <!-- (b) Recherche, (c) Filtre catégorie et (e) Réinitialiser -->
+        <section class="toolbar">
+            <input type="text" id="recherche" placeholder="Rechercher un produit par nom...">
+            <select id="filtre-categorie">
+                <option value="Toutes">Toutes les catégories</option>
+                <option value="Informatique">Informatique</option>
+                <option value="Bureautique">Bureautique</option>
+                <option value="Accessoires">Accessoires</option>
+            </select>
+            <button type="button" id="btn-reset" class="btn btn-warning">Réinitialiser</button>
+        </section>
+
+        <!-- Tableau des produits -->
+        <section class="card table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Catégorie</th>
+                        <th>Prix</th>
+                        <th>Quantité</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="liste-produits">
+                    <!-- Rempli dynamiquement par JavaScript -->
+                </tbody>
+            </table>
+            <p id="message-vide" class="vide" hidden>Aucun produit ne correspond à votre recherche.</p>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
